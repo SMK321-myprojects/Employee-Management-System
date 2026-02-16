@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Registration</title>
+
+<!-- Google Icons -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('/images/3d-rendering-emotions.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass Box */
+.form-container {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 35px 45px;
+    border-radius: 16px;
+    width: 400px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 6px 28px rgba(0,0,0,0.3);
+    animation: fadeIn 0.9s ease-in-out;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-shadow: 1px 1px 2px white;
+}
+
+/* Input box with icon */
+.input-group {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group span {
+    position: absolute;
+    left: 12px;
+    font-size: 22px;
+    color: #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0,123,255,0.3);
+}
+
+/* Submit Button */
+input[type="submit"] {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    padding: 13px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(45deg, #0056b3, #003d80);
+}
+
+/* Error messages */
+p {
+    color: red;
+    margin: 4px 0 6px 4px;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .form-container {
+        width: 90%;
+        padding: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h1>Employee Registration</h1>
+
+<form action="/registration" th:object="${employeeDetails}">
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['employeeName'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">person</span>
+        <input type="text" placeholder="Employee Name" th:field="*{employeeName}">
+    </div>
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['employeeMailID'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">mail</span>
+        <input type="text" placeholder="Employee Mail ID" th:field="*{employeeMailID}">
+    </div>
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['employeeMN'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">call</span>
+        <input type="text" placeholder="Mobile Number" th:field="*{employeeMN}">
+    </div>
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['employeeSalary'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">payments</span>
+        <input type="text" placeholder="Employee Salary" th:field="*{employeeSalary}">
+    </div>
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['deptno'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">apartment</span>
+        <input type="text" placeholder="Department Number" th:field="*{deptno}">
+    </div>
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['employeeGender'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">person_pin</span>
+        <input type="text" placeholder="Employee Gender" th:field="*{employeeGender}">
+    </div>
+
+    <p th:text="${invalidmsg!=null ? invalidmsg['employeeAddress'] : ''}"></p>
+    <div class="input-group">
+        <span class="material-symbols-outlined">home</span>
+        <input type="text" placeholder="Employee Address" th:field="*{employeeAddress}">
+    </div>
+
+    <input type="submit" value="Register">
+
+</form>
+
+</div>
+
+</body>
+</html>

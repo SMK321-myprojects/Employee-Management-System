@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Display All Employee Details</title>
+</head>
+
+
+<style>
+/* Animated Gradient Background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(45deg, #6a11cb, #2575fc, #ff512f, #dd2476);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+/* Background Animation */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Heading */
+h1 {
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    margin-top: 20px;
+}
+
+/* Search Box */
+form input[type="text"], form input[placeholder] {
+    padding: 10px;
+    width: 280px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    text-align: center;
+    background: #ffffffbb;
+    transition: 0.3s ease;
+}
+
+form input[type="text"]:focus {
+    width: 320px;
+    background: white;
+    box-shadow: 0px 0px 10px #ffffff99;
+}
+
+/* Search Button */
+form input[type="submit"] {
+    padding: 10px 18px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #00e676;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+form input[type="submit"]:hover {
+    background: #1de9b6;
+    transform: scale(1.1);
+}
+
+
+/* Table Styling */
+table {
+    margin-top: 25px;
+    border-collapse: collapse;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+    animation: floatTable 3s infinite ease-in-out alternate;
+}
+
+/* Floating Animation */
+@keyframes floatTable {
+    from { transform: translateY(0px); }
+    to { transform: translateY(10px); }
+}
+
+/* Table Header */
+th {
+    padding: 12px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Table Row */
+td {
+    padding: 12px;
+    background: rgba(255,165,0,0.7);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+tr:hover td {
+    background: rgba(255,200,50,0.9);
+    transform: scale(1.03);
+}
+
+/* Update / Delete Buttons */
+td form input[type="submit"] {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+/* UPDATE Button */
+td form input[value="update"] {
+    background: #2979ff;
+    color: white;
+}
+
+td form input[value="update"]:hover {
+    background: #2962ff;
+    transform: scale(1.15);
+}
+
+/* DELETE Button */
+td form input[value="delete"] {
+    background: #ff1744;
+    color: white;
+}
+
+td form input[value="delete"]:hover {
+    background: #d50000;
+    transform: scale(1.15);
+}
+</style>
+
+<body>
+
+<center>
+<h1>Display All Employee Details</h1>
+</center>
+
+<center>
+
+     <form action="filterBy">
+       <input placeholder="nameOrmailOrGenderOrAddress" name="filterData">
+       <input type="submit" value="search">
+     </form>
+   <table border="2">
+   <tr>
+   <th>Employee ID</th>
+   <th>Employee Name</th>
+   <th>Employee MailID</th>
+   <th>Employee MobileNumber</th>
+   <th>Employee Gender</th>
+   <th>Employee Salary</th>
+   <th>Employee Deptno</th>
+   <th>Employee Address</th>
+   </tr>
+   
+   
+   <tr th:each="employee:${ListOfallEmployeeDetails}">
+   
+   <td th:text="${employee.empID}"></td>
+   <td th:text="${employee.employeeName}"></td>
+   <td th:text="${employee.employeeMailID}"></td>
+   <td th:text="${employee.employeeMN}"></td>
+   <td th:text="${employee.employeeGender}"></td>
+   <td th:text="${employee.employeeSalary}"></td>
+   <td th:text="${employee.deptno}"></td>
+   <td th:text="${employee.employeeAddress}"></td>
+   
+   <td>
+   <form action="updateByID">
+   <input th:value="${employee.empID}" name = empID hidden="true">
+   <input   type="submit" value = "update" >
+   </form>
+   </td>
+   <td>
+   <form action="deleteByID">
+   <input th:value="${employee.empID}" name="empID" hidden="true">
+   <input  type="submit" value = "delete" >
+   </form>
+   </td>
+   </tr>
+   </table>
+<center>
+</body>
+</html>

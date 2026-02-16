@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Display All Employee Details</title>
+</head>
+
+
+<style>
+
+body{
+background-color:lightgreen;
+}
+
+th{
+ background-color:black;
+ color:white;
+}
+td{
+background-color:orange;
+color:black;
+}
+
+.searchhhh{
+   padding:10px;
+   
+}
+</style>
+<body>
+
+<center>
+<h1>Display All Employee Details</h1>
+</center>
+
+<center>
+
+     <form action="filterBy">
+       <input placeholder="nameOrmailOrGenderOrAddress" name="filterData">
+       <input type="submit" value="search">
+     </form>
+   <table border="2">
+   <tr>
+   <th>Employee ID</th>
+   <th>Employee Name</th>
+   <th>Employee MailID</th>
+   <th>Employee MobileNumber</th>
+   <th>Employee Gender</th>
+   <th>Employee Salary</th>
+   <th>Employee Deptno</th>
+   <th>Employee Address</th>
+   </tr>
+   
+   
+   <tr th:each="employee:${ListOfallEmployeeDetails}">
+   
+   <td th:text="${employee.empID}"></td>
+   <td th:text="${employee.employeeName}"></td>
+   <td th:text="${employee.employeeMailID}"></td>
+   <td th:text="${employee.employeeMN}"></td>
+   <td th:text="${employee.employeeGender}"></td>
+   <td th:text="${employee.employeeSalary}"></td>
+   <td th:text="${employee.deptno}"></td>
+   <td th:text="${employee.employeeAddress}"></td>
+   
+   <td>
+   <form action="updateByID">
+   <input th:value="${employee.empID}" name = empID hidden="true">
+   <input   type="submit" value = "update" >
+   </form>
+   </td>
+   <td>
+   <form action="deleteByID">
+   <input th:value="${employee.empID}" name="empID" hidden="true">
+   <input  type="submit" value = "delete" >
+   </form>
+   </td>
+   </tr>
+   </table>
+<center>
+</body>
+</html>
